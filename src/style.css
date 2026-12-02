@@ -294,3 +294,75 @@ code {
     border-right-color: var(--border);
   }
 }
+
+body {
+  background: #0b0f19;
+  color: #e5e7eb;
+  font-size: 18px;
+}
+
+hr{
+  border-color:#374151;
+}
+
+button{
+  width:100%;
+  height:48px;
+  margin:8px 0;
+  font-size:18px;
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  box-sizing:border-box;
+  margin-top:5px;
+}
+
+.container{
+  padding:16px;
+}
+
+.form-group{
+  margin-bottom:16px;
+}
+
+label{
+  display:block;
+  margin-bottom:6px;
+}
+
+.leave-card{
+  border:1px solid #444;
+  border-radius:8px;
+  padding:12px;
+  margin-bottom:12px;
+  text-align:left;
+}
+
+.leave-title{
+  font-size:18px;
+  font-weight:bold;
+  color:#4caf50;
+}
+
+.menu{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  margin:12px 0;
+}
+
+.menu a{
+  background:#1f2937;
+  color:white;
+  padding:8px 12px;
+  border-radius:6px;
+  text-decoration:none;
+}
+
+.menu a.router-link-active{
+  background:#4caf50;
+  color:white;
+}

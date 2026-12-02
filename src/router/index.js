@@ -1,11 +1,11 @@
 import {
     createRouter,
-    createWebHistory
+    createWebHashHistory
 } from 'vue-router'
 
 import ApplyView from '@/views/ApplyView.vue'
 import HistoryView from '@/views/HistoryView.vue'
-import ApproveView from '@/views/ApproveView.vue'
+import PendingView from '@/views/PendingView.vue'
 
 const routes = [
 
@@ -34,22 +34,22 @@ const routes = [
     },
 
     {
-        path: '/approve',
-        name: 'Approve',
-        component: ApproveView
+        path: '/pending',
+        name: 'Pending',
+        component: PendingView
     },
 
     {
-        path: '/approve/:leaveId',
-        name: 'ApproveDetail',
-        component: ApproveView,
+        path: '/pending/:leaveId',
+        name: 'PendingDetail',
+        component: PendingView,
         props: true
     }
 
 ]
 
 const router = createRouter({
-    history: createWebHistory(),
+    history: createWebHashHistory(),
     routes
 })
 

@@ -1,5 +1,5 @@
 <script setup>
-import { ref,onMounted } from 'vue'
+import { ref,watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { GAS_URL } from '@/config'
 import { useLiff } from '@/composables/useLiff'
@@ -8,19 +8,29 @@ const route = useRoute()
 
 const leaveId = route.params.leaveId
 
-const { userId,name } =
+const { userId,name,isReady } =
     useLiff()
 
 const histories =
     ref([])
 
-onMounted(async ()=>{
+watch(
+    userId,
+    async (newUserId)=>{
 
-  await loadHistory(
-      route.params.leaveId
-  )
+      if(!newUserId){
+        return
+      }
 
-})
+      await loadHistory(
+          route.params.leaveId
+      )
+
+    },
+    {
+      immediate:true
+    }
+)
 
 async function loadHistory(
     leaveId=''

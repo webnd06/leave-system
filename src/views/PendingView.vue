@@ -1,7 +1,7 @@
 <script setup>
 import {
   ref,
-  onMounted
+  watch
 } from 'vue'
 
 import { useRoute }
@@ -26,13 +26,23 @@ const {
 const pendingList =
     ref([])
 
-onMounted(async()=>{
+watch(
+    userId,
+    async (newUserId)=>{
 
-  await loadPending(
-      route.params.leaveId
-  )
+      if(!newUserId){
+        return
+      }
 
-})
+      await loadPending(
+          route.params.leaveId
+      )
+
+    },
+    {
+      immediate:true
+    }
+)
 
 //主管相關
 async function loadPending(leaveId) {

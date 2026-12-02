@@ -5,7 +5,7 @@ import { LIFF_ID, GAS_URL } from '@/config'
 const name = ref('')
 const userId = ref('')
 const role = ref('USER')
-
+const isReady = ref(false)
 export async function initLiff() {
 
     await liff.init({
@@ -28,6 +28,7 @@ export async function initLiff() {
 
     role.value =
         await r.text()
+    isReady.value = true
 }
 
 export function useLiff() {
@@ -35,5 +36,6 @@ export function useLiff() {
         name,
         userId,
         role,
+        isReady
     }
 }
