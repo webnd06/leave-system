@@ -11,6 +11,9 @@ import {
   initLiff
 } from '@/composables/useLiff'
 
+import LoadingOverlay
+  from '@/components/LoadingOverlay.vue'
+
 const {
   name,
   userId,
@@ -25,6 +28,7 @@ onMounted(async () => {
 </script>
 
 <template>
+  <LoadingOverlay />
 
   <h2>
     LINE請假系統

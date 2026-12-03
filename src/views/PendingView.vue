@@ -13,6 +13,16 @@ import { GAS_URL }
 import { useLiff }
   from '@/composables/useLiff'
 
+import {
+  useLoading
+} from '@/composables/useLoading'
+
+const {
+  showLoading,
+  hideLoading,
+  loading
+} = useLoading()
+
 const route =
     useRoute()
 
@@ -45,26 +55,49 @@ watch(
 )
 
 //主管相關
-async function loadPending(leaveId) {
-  // 判斷 leaveId 必須是「字串或數字」才有效，排除 PointerEvent 或 undefined
-  const validLeaveId = (typeof leaveId === 'string' || typeof leaveId === 'number') ? leaveId : ''
+async function loadPending(
+    leaveId=''
+){
+  if(loading.value){
+    return
+  }
 
-  const response =
-      await fetch(
-          `${GAS_URL}?action=pending&userId=${userId.value}&leaveId=${validLeaveId}`
-      )
+  showLoading(
+      '載入待審核資料...'
+  )
 
-  pendingList.value =
-      await response.json()
+  try{
+
+    const response =
+        await fetch(
+            `${GAS_URL}?action=pending&userId=${userId.value}&leaveId=${leaveId}`
+        )
+
+    pendingList.value =
+        await response.json()
+
+  }
+  finally{
+
+    hideLoading()
+
+  }
 
 }
-
 async function approveLeave(
     leaveId,
     userId
 ){
+  if(loading.value){
+    return
+  }
 
-  await fetch(
+  showLoading(
+      '核准中...'
+  )
+
+  try {
+   await fetch(
       GAS_URL,
       {
         method:'POST',
@@ -88,6 +121,13 @@ async function approveLeave(
   )
 
   await loadPending()
+  }
+  finally{
+
+    hideLoading()
+
+  }
+
 }
 
 async function rejectLeave(
@@ -95,6 +135,15 @@ async function rejectLeave(
     userId
 ){
 
+  if(loading.value){
+    return
+  }
+
+  showLoading(
+      '退回中...'
+  )
+
+  try {
   const rejectReason =
       prompt(
           '請輸入退回原因'
@@ -130,6 +179,10 @@ async function rejectLeave(
   )
 
   await loadPending()
+  }
+  finally{
+    hideLoading()
+  }
 }
 </script>
 

@@ -3,6 +3,15 @@ import { ref,watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { GAS_URL } from '@/config'
 import { useLiff } from '@/composables/useLiff'
+import {
+  useLoading
+} from '@/composables/useLoading'
+
+const {
+  showLoading,
+  hideLoading,
+  loading
+} = useLoading()
 
 const route = useRoute()
 
@@ -36,19 +45,46 @@ async function loadHistory(
     leaveId=''
 ){
 
-  const response =
-      await fetch(
-          `${GAS_URL}?action=history&userId=${userId.value}&leaveId=${leaveId}`
-      )
+  if(loading.value){
+    return
+  }
 
-  histories.value =
-      await response.json()
+  showLoading(
+      '載入請假紀錄中...'
+  )
+
+  try{
+
+    const response =
+        await fetch(
+            `${GAS_URL}?action=history&userId=${userId.value}&leaveId=${leaveId}`
+        )
+
+    histories.value =
+        await response.json()
+
+  }
+  finally{
+
+    hideLoading()
+
+  }
+
 }
 
 async function cancelLeave(
     leaveId
 ){
 
+  if(loading.value){
+    return
+  }
+
+  showLoading(
+      '載入請假紀錄中...'
+  )
+
+  try{
   const payload = {
 
     action:'cancel',
@@ -71,6 +107,15 @@ async function cancelLeave(
   )
 
   await loadHistory()
+  }
+  catch(e){
+    alert(
+        e.message
+    )
+  }
+  finally{
+    hideLoading()
+  }
 }
 </script>
 

@@ -2,6 +2,15 @@
 import { ref, onMounted } from 'vue'
 import { GAS_URL } from '@/config'
 import { useLiff } from '@/composables/useLiff'
+import {
+  useLoading
+} from '@/composables/useLoading'
+
+const {
+  showLoading,
+  hideLoading,
+  loading
+} = useLoading()
 
 const { name, userId } = useLiff()
 
@@ -106,7 +115,9 @@ function fileToBase64(file){
 
 async function submitLeave(){
 
-  let attachmentData = null
+  if(loading.value){
+    return
+  }
 
   if(
       leaveType.value==='病假'
@@ -117,67 +128,84 @@ async function submitLeave(){
     return
   }
 
-  if(attachment.value){
+  showLoading(
+      '送出請假單中...'
+  )
 
-    const base64 =
-        await fileToBase64(
-            attachment.value
-        )
+  try{
 
-    attachmentData = {
+    let attachmentData = null
 
-      name:
-      attachment.value.name,
+    if(attachment.value){
 
-      type:
-      attachment.value.type,
+      const base64 =
+          await fileToBase64(
+              attachment.value
+          )
 
-      content:
-          base64.split(',')[1]
+      attachmentData = {
+
+        name:
+        attachment.value.name,
+
+        type:
+        attachment.value.type,
+
+        content:
+            base64.split(',')[1]
+      }
+
     }
 
+    const payload = {
+
+      userId:userId.value,
+      name:name.value,
+
+      leaveType:leaveType.value,
+
+      startDate:startDate.value,
+      startTime:startTime.value,
+
+      endDate:endDate.value,
+      endTime:endTime.value,
+
+      leaveHours:leaveHours.value,
+      leaveDays:leaveDays.value,
+
+      deputy:deputy.value,
+
+      reason:reason.value,
+
+      attachment:attachmentData
+
+    }
+
+    const response =
+        await fetch(
+            GAS_URL,
+            {
+              method:'POST',
+              headers:{
+                'Content-Type':'text/plain'
+              },
+              body:JSON.stringify(payload)
+            }
+        )
+
+    const result =
+        await response.json()
+
+    // alert(JSON.stringify(result))
   }
-
-  const payload = {
-
-    userId:userId.value,
-    name:name.value,
-
-    leaveType:leaveType.value,
-
-    startDate:startDate.value,
-    startTime:startTime.value,
-
-    endDate:endDate.value,
-    endTime:endTime.value,
-
-    leaveHours:leaveHours.value,
-    leaveDays:leaveDays.value,
-
-    deputy:deputy.value,
-
-    reason:reason.value,
-
-    attachment:attachmentData
-
+  catch(e){
+    alert(
+        e.message
+    )
   }
-
-  const response =
-      await fetch(
-          GAS_URL,
-          {
-            method:'POST',
-            headers:{
-              'Content-Type':'text/plain'
-            },
-            body:JSON.stringify(payload)
-          }
-      )
-
-  const result =
-      await response.json()
-
-  alert(JSON.stringify(result))
+  finally{
+    hideLoading()
+  }
 }
 
 function calculateLeaveHours(){
