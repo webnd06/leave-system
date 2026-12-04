@@ -264,13 +264,13 @@ async function rejectLeave(
       <button
           @click="approveLeave(item.leaveId , item.userId)"
       >
-        核准
+        ✅ 核准
       </button>
 
-      <button
+      <button class="btn-chocolate"
           @click="rejectLeave(item.leaveId , item.userId)"
       >
-        退回
+        ❌ 退回
       </button>
 
     </div>

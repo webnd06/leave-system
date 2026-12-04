@@ -6,6 +6,20 @@ import {
 import ApplyView from '@/views/ApplyView.vue'
 import HistoryView from '@/views/HistoryView.vue'
 import PendingView from '@/views/PendingView.vue'
+import ToolsView
+    from '@/views/ToolsView.vue'
+
+import BarcodeView
+    from '@/views/BarcodeView.vue'
+
+import QrcodeView
+    from '@/views/QrcodeView.vue'
+
+import ScannerView
+    from '@/views/ScannerView.vue'
+
+import ToolHistoryView
+    from '@/views/ToolHistoryView.vue'
 
 const routes = [
 
@@ -44,6 +58,30 @@ const routes = [
         name: 'PendingDetail',
         component: PendingView,
         props: true
+    },
+    {
+        path:'/tools',
+        component:ToolsView
+    },
+
+    {
+        path:'/tools/barcode',
+        component:BarcodeView
+    },
+
+    {
+        path:'/tools/qrcode',
+        component:QrcodeView
+    },
+
+    {
+        path:'/tools/scanner',
+        component:ScannerView
+    },
+
+    {
+        path:'/tools/history',
+        component:ToolHistoryView
     }
 
 ]

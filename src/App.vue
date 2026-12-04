@@ -64,9 +64,15 @@ onMounted(async () => {
 
     <RouterLink
         v-if="role==='ADMIN'"
-        to="/approve"
+        to="/pending"
     >
       主管審核
+    </RouterLink>
+
+    |
+
+    <RouterLink to="/tools">
+      條碼與QRCode工具
     </RouterLink>
 
   </div>
