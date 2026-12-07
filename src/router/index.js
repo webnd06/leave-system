@@ -25,7 +25,7 @@ const routes = [
 
     {
         path: '/',
-        redirect: '/apply'
+        redirect: '/tools'
     },
 
     {

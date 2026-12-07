@@ -85,28 +85,28 @@ async function cancelLeave(
   )
 
   try{
-  const payload = {
+    const payload = {
 
-    action:'cancel',
-    leaveId,
+      action:'cancel',
+      leaveId,
+      userId: userId.value,
+      approver:
+      name.value
 
-    approver:
-    name.value
+    }
 
-  }
-
-  await fetch(
-      GAS_URL,
-      {
-        method:'POST',
-        headers:{
-          'Content-Type':'text/plain'
-        },
-        body:JSON.stringify(payload)
-      }
-  )
-
-  await loadHistory()
+    await fetch(
+        GAS_URL,
+        {
+          method:'POST',
+          headers:{
+            'Content-Type':'text/plain'
+          },
+          body:JSON.stringify(payload)
+        }
+    )
+    hideLoading()
+    await loadHistory()
   }
   catch(e){
     alert(

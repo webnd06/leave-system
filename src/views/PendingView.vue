@@ -119,8 +119,8 @@ async function approveLeave(
             })
       }
   )
-
-  await loadPending()
+    hideLoading()
+    await loadPending()
   }
   finally{
 
@@ -177,8 +177,8 @@ async function rejectLeave(
             })
       }
   )
-
-  await loadPending()
+    hideLoading()
+    await loadPending()
   }
   finally{
     hideLoading()

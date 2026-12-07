@@ -30,53 +30,37 @@ onMounted(async () => {
 <template>
   <LoadingOverlay />
 
-  <h2>
-    LINE請假系統
-  </h2>
+  <span v-if="role">
 
-  <div>
-    姓名：{{ name }}
-  </div>
+    <h2>
+      LINE請假系統
+    </h2>
 
-  <div>
-    LINE ID：{{ userId }}
-  </div>
+    <div>
+      姓名：{{ name }}
+    </div>
 
-  <div>
-    角色：{{ role }}
-  </div>
+    <div>
+      LINE ID：{{ userId }}
+    </div>
 
-  <hr>
+    <div>
+      角色：{{ role }}
+    </div>
+
+    <hr>
+  </span>
 
   <div class="menu">
-
-    <RouterLink to="/apply">
-      請假申請
-    </RouterLink>
-
-    |
-
-    <RouterLink to="/history">
-      我的紀錄
-    </RouterLink>
-
-    |
-
-    <RouterLink
-        v-if="role==='ADMIN'"
-        to="/pending"
-    >
-      主管審核
-    </RouterLink>
-
-    |
-
-    <RouterLink to="/tools">
-      條碼與QRCode工具
-    </RouterLink>
-
+    <span v-if="role">
+      <RouterLink to="/apply">請假申請</RouterLink>
+      <RouterLink to="/history">我的紀錄</RouterLink>
+    </span>
+    <span v-if="role==='ADMIN'">
+      <RouterLink to="/pending">審核</RouterLink>
+    </span>
+    <span id="t"><RouterLink to="/tools">條碼工具</RouterLink></span>
   </div>
-
   <hr>
 
   <RouterView />

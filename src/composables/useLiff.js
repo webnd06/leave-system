@@ -4,7 +4,7 @@ import { LIFF_ID, GAS_URL } from '@/config'
 
 const name = ref('')
 const userId = ref('')
-const role = ref('USER')
+const role = ref('')
 const isReady = ref(false)
 export async function initLiff() {
 
@@ -27,7 +27,8 @@ export async function initLiff() {
         )
 
     role.value =
-        await r.text()
+        await r.text() ?? '' // 若後端給 null 或 undefined，自動轉為空字串 ''
+
     isReady.value = true
 }
 
