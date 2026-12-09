@@ -37,6 +37,13 @@
       📜 查看歷史紀錄
     </RouterLink>
 
+    <RouterLink
+        class="tool-button"
+        to="/food"
+    >
+      🧊  冰箱食物管理
+    </RouterLink>
+
   </div>
 </template>
 

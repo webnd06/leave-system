@@ -21,6 +21,7 @@ import ScannerView
 import ToolHistoryView
     from '@/views/ToolHistoryView.vue'
 
+
 const routes = [
 
     {
@@ -82,6 +83,36 @@ const routes = [
     {
         path:'/tools/history',
         component:ToolHistoryView
+    },
+    {
+        path: '/food',
+        name: 'food-dashboard',
+        component: () =>
+            import('@/views/FoodDashboard.vue')
+    },
+    {
+        path:'/food/list',
+        name:'food-list',
+        component:()=>
+            import('@/views/FoodInventoryView.vue')
+    },
+    {
+        path:'/food/add',
+        name:'food-add',
+        component:()=>
+            import('@/views/FoodAddView.vue')
+    },
+    {
+        path:'/food/summary',
+        name:'food-summary',
+        component:()=>
+            import('@/views/FoodSummaryView.vue')
+    },
+    {
+        path:'/food/detail/:foodId',
+        name:'food-detail',
+        component:()=>
+            import('@/views/FoodDetailView.vue')
     }
 
 ]
