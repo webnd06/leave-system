@@ -15,6 +15,34 @@ const editItem = (item)=>{
   )
 }
 
+const deleteItem =
+    async(item)=>{
+      const ok = confirm(`確定刪除批次？\n\n${item.foodName}`)
+      if(!ok){
+        return
+      }
+      await fetch(
+          GAS_URL,
+          {
+            method:'POST',
+
+            headers:{
+              'Content-Type':
+                  'text/plain'
+            },
+
+            body:
+                JSON.stringify({
+                  action:
+                      'deleteInventory',
+
+                  invId:
+                  item.invId
+                })
+          }
+      )
+      await loadData()
+    }
 const foodId =
     route.params.foodId
 
@@ -223,6 +251,12 @@ onMounted(()=>{
             @click="consume(item)"
         >
           消耗 1 個
+        </button>
+        <button
+            class="delete-btn"
+            @click="deleteItem(item)"
+        >
+          🗑️ 刪除批次
         </button>
 
       </div>
