@@ -5,6 +5,15 @@ import { useRoute,
   useRouter } from 'vue-router'
 import { GAS_URL } from '@/config'
 import axios from 'axios'
+import {
+  useLoading
+} from '@/composables/useLoading'
+
+const {
+  showLoading,
+  hideLoading,
+  loading
+} = useLoading()
 
 const route = useRoute()
 const router = useRouter()
@@ -17,10 +26,16 @@ const editItem = (item)=>{
 
 const deleteItem =
     async(item)=>{
+      if(loading.value){
+        return
+      }
       const ok = confirm(`確定刪除批次？\n\n${item.foodName}`)
       if(!ok){
         return
       }
+      showLoading(
+          '刪除批次中...'
+      )
       await fetch(
           GAS_URL,
           {
@@ -42,6 +57,7 @@ const deleteItem =
           }
       )
       await loadData()
+      hideLoading()
     }
 const foodId =
     route.params.foodId

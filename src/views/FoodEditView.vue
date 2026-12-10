@@ -132,6 +132,15 @@ import {
   GAS_URL
 }
   from '@/config'
+import {
+  useLoading
+} from '@/composables/useLoading'
+
+const {
+  showLoading,
+  hideLoading,
+  loading
+} = useLoading()
 
 const route =
     useRoute()
@@ -214,9 +223,13 @@ const loadData =
 //儲存
 const save =
     async()=>{
-
+      if(loading.value){
+        return
+      }
       try{
-
+        showLoading(
+            '儲存中...'
+        )
         await fetch(
             GAS_URL,
             {
@@ -256,7 +269,9 @@ const save =
         )
 
       }
-
+      finally{
+        hideLoading()
+      }
     }
 onMounted(()=>{
 

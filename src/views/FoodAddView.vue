@@ -171,6 +171,15 @@ import { ref,reactive } from 'vue'
 import axios from 'axios'
 import { GAS_URL } from '@/config'
 import { useBarcodeScanner} from '@/composables/useBarcodeScanner'
+import {
+  useLoading
+} from '@/composables/useLoading'
+
+const {
+  showLoading,
+  hideLoading,
+  loading
+} = useLoading()
 
 const showScanner = ref(false)
 const {
@@ -273,9 +282,17 @@ const findFood = async(barcode)=>{
 //儲存
 const saveFood = async () => {
 
+  if(loading.value){
+    return
+  }
+
   try {
 
     let foodId = form.foodId
+    showLoading(
+        '儲存中...'
+    )
+
 
     // FoodMaster不存在
     if (!foodId) {
@@ -341,6 +358,8 @@ const saveFood = async () => {
     alert('存檔失敗')
 
   }
-
+  finally{
+    hideLoading()
+  }
 }
 </script>
