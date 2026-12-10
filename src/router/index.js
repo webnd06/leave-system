@@ -113,6 +113,12 @@ const routes = [
         name:'food-detail',
         component:()=>
             import('@/views/FoodDetailView.vue')
+    },
+    {
+        path:'/food/edit/:invId',
+        name:'food-edit',
+        component:() =>
+            import('@/views/FoodEditView.vue')
     }
 
 ]

@@ -22,9 +22,26 @@
 
         <button
             class="bg-blue-500 text-white px-4 rounded"
-            @click="showScanner=true"
+            @click="scanBarcode"
         >
           掃描
+        </button>
+
+      </div>
+      <div
+          v-show="showScanner"
+          class="scanner-panel"
+      >
+
+        <div
+            id="food-reader"
+            style="width:100%; height:300px;"
+        ></div>
+
+        <button
+            @click="closeScanner"
+        >
+          關閉掃描器
         </button>
 
       </div>
@@ -146,10 +163,6 @@
 
   </div>
 
-  <!-- 掃描器 -->
-  <div v-if="showScanner">
-    <BarcodeScanner barcode-only @scan-success="handleBarcodeScan"/>
-  </div>
 </template>
 
 <script setup>
@@ -157,9 +170,14 @@
 import { ref,reactive } from 'vue'
 import axios from 'axios'
 import { GAS_URL } from '@/config'
-import BarcodeScanner from '@/components/BarcodeScanner.vue'
+import { useBarcodeScanner} from '@/composables/useBarcodeScanner'
 
 const showScanner = ref(false)
+const {
+  startBarcodeScan,
+  stopScan
+} = useBarcodeScanner()
+
 const API_URL = GAS_URL
 
 const form = reactive({
@@ -180,38 +198,41 @@ const form = reactive({
 
 })
 
-//接收掃描結果
-const handleBarcodeScan =
-    async(barcode)=>{
-
-      showScanner.value = false
-
-      form.foodId=''
-
-      form.foodName=''
-
-      form.barcode = barcode
-
-      await findFood(barcode)
-
-    }
-
 //掃描條碼
+// const scanBarcode = async () => {
+//   form.foodId=''
+//   form.foodName=''
+//
+//   const barcode = prompt('模擬掃描')
+//
+//   if(!barcode){
+//     return
+//   }
+//
+//   form.barcode = barcode
+//
+//   await findFood(barcode)
+//
+// }
 const scanBarcode = async () => {
-  form.foodId=''
-  form.foodName=''
-
-  const barcode = prompt('模擬掃描')
-
-  if(!barcode){
-    return
-  }
-
-  form.barcode = barcode
-
-  await findFood(barcode)
-
-}
+      form.foodId = ''
+      form.foodName = ''
+      showScanner.value = true
+      await startBarcodeScan(
+          'food-reader',
+          async ( barcode ) => {
+            showScanner.value = false
+            form.barcode = barcode
+            await findFood(  barcode )
+          }
+      )
+    }
+//關閉掃描器
+const closeScanner =
+    async () => {
+      await stopScan()
+      showScanner.value = false
+    }
 
 //查詢商品
 const findFood = async(barcode)=>{

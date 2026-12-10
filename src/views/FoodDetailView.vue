@@ -1,11 +1,19 @@
 <script setup>
 import { ref } from 'vue'
 import { onMounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute,
+  useRouter } from 'vue-router'
 import { GAS_URL } from '@/config'
 import axios from 'axios'
 
 const route = useRoute()
+const router = useRouter()
+
+const editItem = (item)=>{
+  router.push(
+      `/food/edit/${item.invId}`
+  )
+}
 
 const foodId =
     route.params.foodId
@@ -204,6 +212,12 @@ onMounted(()=>{
 
       <div class="action-area">
 
+        <button
+            class="edit-btn"
+            @click="editItem(item)"
+        >
+          ✏️ 編輯
+        </button>
         <button
             class="consume-btn"
             @click="consume(item)"
