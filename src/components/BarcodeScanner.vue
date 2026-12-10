@@ -75,13 +75,29 @@ import { ref } from 'vue'
 import { Html5Qrcode, Html5QrcodeSupportedFormats } from 'html5-qrcode'
 import { useHistoryStore } from '@/stores/history'
 
+const props =
+    defineProps({
+      barcodeOnly:{
+        type:Boolean,
+        default:false
+      }
+})
+const scanType = ref(
+
+    props.barcodeOnly
+        ? 'barcode'
+        : 'qrcode'
+
+)
 const result = ref('')
 const error = ref('')
 const scanning = ref(false)
 const store = useHistoryStore()
-const scanType = ref('qrcode')
 
 let scanner: Html5Qrcode | null = null
+const emit = defineEmits([
+  'scan-success'
+])
 
 const startScan = async () => {
   error.value = ''
@@ -131,6 +147,10 @@ const startScan = async () => {
   async (decodedText: string) => {
     console.log('掃描成功=', decodedText)
     result.value = decodedText
+    emit(
+        'scan-success',
+        decodedText
+    )
     await stopScan()
 
     store.addHistory({

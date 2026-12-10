@@ -22,7 +22,7 @@
 
         <button
             class="bg-blue-500 text-white px-4 rounded"
-            @click="scanBarcode"
+            @click="showScanner=true"
         >
           掃描
         </button>
@@ -145,14 +145,21 @@
     </button>
 
   </div>
+
+  <!-- 掃描器 -->
+  <div v-if="showScanner">
+    <BarcodeScanner barcode-only @scan-success="handleBarcodeScan"/>
+  </div>
 </template>
 
 <script setup>
 
-import { reactive } from 'vue'
+import { ref,reactive } from 'vue'
 import axios from 'axios'
 import { GAS_URL } from '@/config'
+import BarcodeScanner from '@/components/BarcodeScanner.vue'
 
+const showScanner = ref(false)
 const API_URL = GAS_URL
 
 const form = reactive({
@@ -172,6 +179,22 @@ const form = reactive({
   expireDate:''
 
 })
+
+//接收掃描結果
+const handleBarcodeScan =
+    async(barcode)=>{
+
+      showScanner.value = false
+
+      form.foodId=''
+
+      form.foodName=''
+
+      form.barcode = barcode
+
+      await findFood(barcode)
+
+    }
 
 //掃描條碼
 const scanBarcode = async () => {
