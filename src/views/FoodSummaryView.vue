@@ -214,15 +214,6 @@ onMounted(()=>{
 
 }
 
-.page-title{
-
-  font-size:28px;
-
-  margin-bottom:20px;
-
-  text-align:center;
-
-}
 
 .food-card{
 

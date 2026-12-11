@@ -2,7 +2,7 @@
 
   <div class="max-w-5xl mx-auto p-4">
 
-    <h1 class="text-3xl font-bold mb-6">
+    <h1 class="text-3xl font-bold mb-6 page-title">
       🧊 冰箱食物管理
     </h1>
 
@@ -36,11 +36,19 @@
         📋 食品清單
       </RouterLink>
 
+      <RouterLink
+          class="food-button"
+          to="/food/master"
+      >
+        🏷 食品主檔
+      </RouterLink>
     </div>
 
     <div class="stats-grid">
 
-      <div class="stat-card primary">
+      <div class="stat-card primary clickable"
+           @click="openFoodList('all')"
+      >
 
         <div class="stat-title">
           食品總數
@@ -52,8 +60,10 @@
 
       </div>
 
-      <div class="stat-card warning">
-
+      <div
+          class="stat-card warning clickable"
+          @click="openFoodList('warning')"
+      >
         <div class="stat-title">
           即將到期
         </div>
@@ -64,7 +74,10 @@
 
       </div>
 
-      <div class="stat-card danger">
+      <div
+          class="stat-card danger clickable"
+          @click="openFoodList('expired')"
+      >
 
         <div class="stat-title">
           已過期
@@ -107,6 +120,7 @@
       <div
           v-for="(food,index) in topFoods"
           :key="food.foodId +food.expireDate"
+          @click="goFoodDetail(food)"
       >
 
         <div class="expire-row">
@@ -142,7 +156,7 @@
           :key="item.category"
       >
 
-        {{ icons[item.category] }} {{ item.category }}
+        {{ FOOD_CATEGORIES_ICONS[item.category] }} {{ item.category }}
 
         ：
 
@@ -160,6 +174,29 @@
 import { ref,onMounted } from 'vue'
 import axios from 'axios'
 import { GAS_URL } from '@/config'
+import { useRouter } from 'vue-router'
+import {
+  FOOD_CATEGORIES_ICONS
+}
+  from '@/constants/food'
+
+const router = useRouter()
+
+const goFoodDetail = (food) => {
+  router.push(
+      `/food/detail/${food.foodId}`
+  )
+}
+
+const openFoodList =
+    (status)=>{
+      router.push({
+        path:'/food/list',
+        query:{
+          status
+        }
+      })
+    }
 
 const API_URL = GAS_URL
 
@@ -174,25 +211,7 @@ const summary = ref({
   expired:0
 
 })
-const icons = {
 
-  '乳製品':'🥛',
-
-  '飲料':'🥤',
-
-  '水果':'🍎',
-
-  '蔬菜':'🥬',
-
-  '肉品':'🥩',
-
-  '熟食':'🍱',
-
-  '零食':'🍪',
-
-  '其他':'📦'
-
-}
 
 //即將到期清單
 const warningFoods = ref([])
@@ -410,6 +429,22 @@ onMounted(()=>{
   font-size:36px;
 
   font-weight:bold;
+
+}
+
+
+.clickable{
+
+  cursor:pointer;
+
+  transition:all .2s;
+
+}
+
+.clickable:hover{
+
+  transform:
+      translateY(-3px);
 
 }
 </style>

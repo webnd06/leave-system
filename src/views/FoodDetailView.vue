@@ -196,7 +196,7 @@ onMounted(()=>{
       ← 返回庫存總覽
     </RouterLink>
 
-    <h1 class="title">
+    <h1 class="food-title">
       📦 {{ foodName }}
     </h1>
 
@@ -306,14 +306,6 @@ onMounted(()=>{
 
 }
 
-.title{
-
-  font-size:32px;
-
-  margin-bottom:10px;
-
-}
-
 .summary{
 
   margin-bottom:20px;
@@ -392,4 +384,5 @@ onMounted(()=>{
   margin-top:12px;
 
 }
+
 </style>

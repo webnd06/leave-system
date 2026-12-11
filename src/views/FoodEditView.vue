@@ -2,7 +2,7 @@
 
   <div class="food-edit">
 
-    <h2>
+    <h2 class="food-title">
       ✏️ 編輯食品
     </h2>
 
@@ -26,40 +26,15 @@
 
       <select
           v-model="form.category"
+          class="border rounded p-2 w-full"
       >
-
-        <option>
-          乳製品
+        <option
+            v-for="item in FOOD_CATEGORIES"
+            :key="item"
+            :value="item"
+        >
+          {{ FOOD_CATEGORIES_ICONS[item] }}  {{ item }}
         </option>
-
-        <option>
-          飲料
-        </option>
-
-        <option>
-          水果
-        </option>
-
-        <option>
-          蔬菜
-        </option>
-
-        <option>
-          肉品
-        </option>
-
-        <option>
-          熟食
-        </option>
-
-        <option>
-          零食
-        </option>
-
-        <option>
-          其他
-        </option>
-
       </select>
 
     </div>
@@ -83,9 +58,17 @@
         單位
       </label>
 
-      <input
+      <select
           v-model="form.unit"
       >
+        <option
+            v-for="unit in FOOD_UNITS"
+            :key="unit"
+            :value="unit"
+        >
+          {{ unit }}
+        </option>
+      </select>
 
     </div>
 
@@ -135,6 +118,11 @@ import {
 import {
   useLoading
 } from '@/composables/useLoading'
+import {
+  FOOD_CATEGORIES, FOOD_CATEGORIES_ICONS ,FOOD_UNITS
+}
+  from '@/constants/food'
+
 
 const {
   showLoading,
@@ -170,6 +158,7 @@ const form = reactive({
       expireDate:''
 
     })
+
 //載入資料
 const loadData =
     async()=>{

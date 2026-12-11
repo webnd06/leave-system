@@ -420,3 +420,36 @@ label{
 .btn-37{
   background: #374151;
 }
+
+input[type="datetime-local"]{
+
+  width:100%;
+
+  max-width:100%;
+
+  box-sizing:border-box;
+
+}
+
+.food-form{
+
+  padding:12px;
+}
+
+.page-title,
+.food-title{
+
+  color:#ffffff;
+
+  font-weight:bold;
+
+}
+.page-title{
+  font-size:42px;
+}
+.food-title{
+  font-size:36px;
+  text-shadow:
+          0 0 10px
+          rgba(255,255,255,.3);
+}

@@ -1,8 +1,8 @@
 <template>
   <div class="max-w-xl mx-auto p-4 space-y-4">
 
-    <h2 class="text-2xl font-bold">
-      冰箱食物管理
+    <h2 class="text-2xl font-bold food-title">
+      ➕ 新增食品
     </h2>
 
     <!-- 條碼 -->
@@ -71,38 +71,13 @@
           v-model="form.category"
           class="border rounded p-2 w-full"
       >
-        <option value="乳製品">
-          🥛 乳製品
+        <option
+            v-for="item in FOOD_CATEGORIES"
+            :key="item"
+            :value="item"
+        >
+          {{ FOOD_CATEGORIES_ICONS[item] }}  {{ item }}
         </option>
-
-        <option value="飲料">
-          🥤 飲料
-        </option>
-
-        <option value="水果">
-          🍎 水果
-        </option>
-
-        <option value="蔬菜">
-          🥬 蔬菜
-        </option>
-
-        <option value="肉品">
-          🥩 肉品
-        </option>
-
-        <option value="熟食">
-          🍱 熟食
-        </option>
-
-        <option value="零食">
-          🍪 零食
-        </option>
-
-        <option value="其他">
-          📦 其他
-        </option>
-
       </select>
 
     </div>
@@ -129,17 +104,16 @@
 
       <select
           v-model="form.unit"
-          class="border rounded p-2 w-full"
       >
-        <option>個</option>
-        <option>瓶</option>
-        <option>包</option>
-        <option>盒</option>
-        <option>罐</option>
-        <option>袋</option>
+        <option
+            v-for="unit in FOOD_UNITS"
+            :key="unit"
+            :value="unit"
+        >
+          {{ unit }}
+        </option>
       </select>
     </div>
-
     <!-- 保存日期 -->
 
     <div>
@@ -174,6 +148,11 @@ import { useBarcodeScanner} from '@/composables/useBarcodeScanner'
 import {
   useLoading
 } from '@/composables/useLoading'
+import {
+  FOOD_CATEGORIES, FOOD_CATEGORIES_ICONS ,FOOD_UNITS
+}
+  from '@/constants/food'
+
 
 const {
   showLoading,
@@ -190,22 +169,15 @@ const {
 const API_URL = GAS_URL
 
 const form = reactive({
-
   barcode:'',
-
   foodId:'',
-
   foodName:'',
-
   category:'乳製品',
-
   qty:1,
-
   unit:'個',
-
   expireDate:''
-
 })
+
 
 //掃描條碼
 // const scanBarcode = async () => {
@@ -267,6 +239,9 @@ const findFood = async(barcode)=>{
 
     form.category =
         res.data.category
+
+    form.unit =
+        res.data.defaultUnit || '個'
   }else{
 
     alert('找不到商品，請自行輸入')

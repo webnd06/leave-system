@@ -4,8 +4,8 @@
 
     <div class="flex justify-between mb-4">
 
-      <h2 class="text-2xl font-bold">
-        冰箱食物管理
+      <h2 class="text-2xl font-bold food-title">
+        {{ pageTitle }}
       </h2>
 
       <RouterLink
@@ -20,48 +20,130 @@
     <div
         v-for="item in foodList"
         :key="item.invId"
-        class="border rounded p-4 mb-3 shadow"
-        :class="cardColor(item)"
+        class="inventory-card"
     >
 
-      <div class="text-xl font-bold">
+      <div class="food-name">
+
         {{ item.foodName }}
+
       </div>
 
-      <div>
-        {{ item.qty }} {{ item.unit }}
+      <div class="food-info">
+
+        <span>數量</span>
+
+        <strong>
+
+          {{ item.qty }}
+          {{ item.unit }}
+
+        </strong>
+
       </div>
 
-      <div>
-        到期日：
-        {{ formatDate(item.expireDate) }}
+      <div class="food-info">
+
+        <span>到期日</span>
+
+        <strong>
+
+          {{ formatDate(
+            item.expireDate
+        ) }}
+
+        </strong>
+
       </div>
 
       <div
-          class="font-bold mt-2"
-          :class="textColor(item)"
+          class="remain-text"
+          :class="
+      remainClass(item)
+    "
       >
+
         {{ remainText(item) }}
+
       </div>
 
-      <button
-          class="mt-3 bg-red-500 text-white px-3 py-1 rounded"
-          @click="deleteFood(item.invId)"
+      <div
+          class="action-group"
       >
-        刪除
-      </button>
+
+        <button
+            class="detail-btn"
+            @click="goDetail(item)"
+        >
+
+          查看
+
+        </button>
+
+        <button
+            class="delete-btn"
+            @click="deleteFood(item)"
+        >
+
+          刪除
+
+        </button>
+
+      </div>
 
     </div>
-
   </div>
 
 </template>
 
 <script setup>
 
-import { ref,onMounted } from 'vue'
+import { computed,ref,onMounted } from 'vue'
 import axios from 'axios'
 import { GAS_URL } from '@/config'
+import { useRoute,useRouter } from 'vue-router'
+const router =
+    useRouter()
+const route =
+    useRoute()
+
+const statusFilter =
+    route.query.status
+
+const goDetail =
+    (item)=>{
+      router.push(
+          `/food/detail/${item.foodId}`
+      )
+    }
+
+//卡片顏色
+const remainClass =
+    (item)=>{
+      const hours = remainHours(item)
+      if(hours < 0){
+        return 'expired'
+      }
+
+      if(hours <= 48){
+        return 'warning'
+      }
+      return 'normal'
+    }
+
+const pageTitle =
+    computed(()=>{
+      switch(
+          statusFilter
+          ){
+        case 'warning':
+          return '⚠ 即將到期食品'
+        case 'expired':
+          return '❌ 已過期食品'
+        default:
+          return '📋 全部食品'
+      }
+    })
 
 const API_URL = GAS_URL
 
@@ -77,6 +159,8 @@ const warningHours = ref(
 
 //載入資料
 const loadFoodList = async()=>{
+  const now =  new Date()
+  const WARNING_HOURS = 48
 
   const res =
       await axios.get(API_URL,{
@@ -87,8 +171,48 @@ const loadFoodList = async()=>{
 
       })
 
-  foodList.value =
-      res.data
+  foodList.value = res.data
+
+  //過濾
+  if( statusFilter === 'warning' ){
+    foodList.value =
+        foodList.value.filter(
+            item=>{
+              const diffHour =
+                  Math.floor(
+                      (
+                          new Date(item.expireDate)
+                          -
+                          now
+                      )
+                      /3600000
+                  )
+              return (
+                  diffHour >= 0 &&
+                  diffHour <= WARNING_HOURS
+              )
+            }
+        )
+  }
+
+  //已過期
+  if( statusFilter === 'expired' ){
+    foodList.value =
+        foodList.value.filter(
+            item=>{
+              const diffHour =
+                  Math.floor(
+                      (
+                          new Date(item.expireDate )
+                          -
+                          now
+                      )
+                      /3600000
+                  )
+              return diffHour < 0
+            }
+        )
+  }
 
 }
 
@@ -177,27 +301,184 @@ const formatDate=(date)=>{
 }
 
 //刪除
-const deleteFood = async(invId)=>{
+const deleteFood =
+    async(item)=>{
+      console.log(
+          'deleteFood', item
+      )
+      const ok =
+          confirm(
+              `確定刪除\n${item.foodName}`
+          )
+      if(!ok){
+        return
+      }
 
-  if(!confirm('確定刪除?')){
-    return
-  }
+      try{
+        const res =
+            await fetch(
+                GAS_URL,
+                {
+                  method:'POST',
 
-  await axios.get(API_URL,{
+                  headers:{
+                    'Content-Type':
+                        'text/plain'
+                  },
 
-    params:{
-      action:'deleteFood',
-      invId
+                  body:JSON.stringify({
+
+                    action:
+                        'deleteInventory',
+
+                    invId:
+                    item.invId
+
+                  })
+
+                }
+            )
+
+        const data =
+            await res.json()
+
+        console.log(
+            'delete result',
+            data
+        )
+
+        await loadFoodList()
+
+      }
+      catch(err){
+
+        console.error(err)
+
+      }
+
     }
 
-  })
 
-  loadFoodList()
-
-}
 onMounted(()=>{
 
   loadFoodList()
 
 })
 </script>
+<style>
+.action-group{
+
+  display:flex;
+
+  gap:10px;
+
+  justify-content:center;
+
+}
+
+.action-group button{
+
+  width:120px;
+
+}
+.inventory-card{
+
+  background:#1f2937;
+
+  border-radius:18px;
+
+  padding:20px;
+
+  margin-bottom:16px;
+
+  box-shadow:
+      0 4px 12px
+      rgba(0,0,0,.3);
+
+}
+.food-name{
+
+  font-size:24px;
+
+  font-weight:bold;
+
+  color:white;
+
+  margin-bottom:16px;
+
+}
+.food-info{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  margin-bottom:10px;
+
+  color:#d1d5db;
+
+}
+.remain-text{
+
+  text-align:center;
+
+  font-size:20px;
+
+  font-weight:bold;
+
+  margin-top:10px;
+
+}
+.expired{
+
+  color:#ef4444;
+
+}
+
+.warning{
+
+  color:#f59e0b;
+
+}
+
+.normal{
+
+  color:#22c55e;
+
+}
+.action-group{
+
+  display:flex;
+
+  gap:12px;
+
+  margin-top:20px;
+
+}
+.action-group button{
+
+  flex:1;
+
+  border:none;
+
+  border-radius:10px;
+
+  padding:12px;
+
+}
+.detail-btn{
+
+  background:#2563eb;
+
+  color:white;
+
+}
+.delete-btn{
+
+  background:#ef4444;
+
+  color:white;
+
+}
+
+</style>

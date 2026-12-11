@@ -119,6 +119,20 @@ const routes = [
         name:'food-edit',
         component:() =>
             import('@/views/FoodEditView.vue')
+    },
+    {
+        path:'/food/master',
+        name:'food-master',
+        component:()=>
+            import(
+                '@/views/FoodMasterView.vue'
+                )
+    },
+    {
+        path:'/food/master/edit/:foodId',
+        name:'food-master-edit',
+        component:() =>
+            import('@/views/FoodMasterEditView.vue')
     }
 
 ]
