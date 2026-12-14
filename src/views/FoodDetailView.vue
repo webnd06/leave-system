@@ -152,6 +152,9 @@ const cardClass=(date)=>{
 }
 const consume =
     async(item)=>{
+      if(loading.value){
+        return
+      }
       const ok =
           confirm(
               `確定消耗\n${item.foodName} 1個？`
@@ -159,6 +162,9 @@ const consume =
       if(!ok){
         return
       }
+      showLoading(
+          '處理中...'
+      )
       await fetch(
           GAS_URL,
           {
@@ -177,6 +183,7 @@ const consume =
           }
       )
       await loadData()
+      hideLoading()
     }
 onMounted(()=>{
 

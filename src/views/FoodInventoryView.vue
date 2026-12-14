@@ -102,6 +102,16 @@ import { computed,ref,onMounted } from 'vue'
 import axios from 'axios'
 import { GAS_URL } from '@/config'
 import { useRoute,useRouter } from 'vue-router'
+import {
+  useLoading
+} from '@/composables/useLoading'
+
+const {
+  showLoading,
+  hideLoading,
+  loading
+} = useLoading()
+
 const router =
     useRouter()
 const route =
@@ -303,9 +313,9 @@ const formatDate=(date)=>{
 //刪除
 const deleteFood =
     async(item)=>{
-      console.log(
-          'deleteFood', item
-      )
+      if(loading.value){
+        return
+      }
       const ok =
           confirm(
               `確定刪除\n${item.foodName}`
@@ -313,7 +323,9 @@ const deleteFood =
       if(!ok){
         return
       }
-
+      showLoading(
+          '刪除中...'
+      )
       try{
         const res =
             await fetch(
@@ -348,6 +360,7 @@ const deleteFood =
         )
 
         await loadFoodList()
+        hideLoading()
 
       }
       catch(err){

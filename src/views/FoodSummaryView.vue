@@ -76,6 +76,15 @@ import axios from 'axios'
 import { GAS_URL } from '@/config'
 import { useRouter }
   from 'vue-router'
+import {
+  useLoading
+} from '@/composables/useLoading'
+
+const {
+  showLoading,
+  hideLoading,
+  loading
+} = useLoading()
 
 const router =
     useRouter()
@@ -125,20 +134,26 @@ const loadData = async()=>{
 
 }
 const plus = async(food)=>{
+  if(loading.value){
+    return
+  }
 
   await updateQty(
       food.foodId,
       1
   )
-
+  hideLoading()
 }
 
 const minus = async(food)=>{
-
+  if(loading.value){
+    return
+  }
   await updateQty(
       food.foodId,
       -1
   )
+  hideLoading()
 
 }
 
